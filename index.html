@@ -1374,6 +1374,16 @@
       "mp3:daily-2:female": { clipId: "daily-2", gender: "female", path: "./daily_2_female.mp3", label: "Daily 2 — Indian Female (daily_2_female.mp3)" },
       "mp3:job-1:male":     { clipId: "job-1",   gender: "male",   path: "./job_1_male.mp3",     label: "Job Interview 1 — Indian Male (job_1_male.mp3)" },
       "mp3:job-1:female":   { clipId: "job-1",   gender: "female", path: "./job_1_female.mp3",   label: "Job Interview 1 — Indian Female (job_1_female.mp3)" },
+      "mp3:job-2:male":     { clipId: "job-2",   gender: "male",   path: "./job_2_male.mp3",     label: "Job Interview 2 — Indian Male (job_2_male.mp3)" },
+      "mp3:job-2:female":   { clipId: "job-2",   gender: "female", path: "./job_2_female.mp3",   label: "Job Interview 2 — Indian Female (job_2_female.mp3)" },
+      "mp3:ielts-1:male":   { clipId: "ielts-1", gender: "male",   path: "./ielts_1_male.mp3",   label: "IELTS Part 2 — Indian Male (ielts_1_male.mp3)" },
+      "mp3:ielts-1:female": { clipId: "ielts-1", gender: "female", path: "./ielts_1_female.mp3", label: "IELTS Part 2 — Indian Female (ielts_1_female.mp3)" },
+      "mp3:ielts-2:male":   { clipId: "ielts-2", gender: "male",   path: "./ielts_2_male.mp3",   label: "IELTS Part 3 — Indian Male (ielts_2_male.mp3)" },
+      "mp3:ielts-2:female": { clipId: "ielts-2", gender: "female", path: "./ielts_2_female.mp3", label: "IELTS Part 3 — Indian Female (ielts_2_female.mp3)" },
+      "mp3:pres-1:male":    { clipId: "pres-1",  gender: "male",   path: "./pres_1_male.mp3",    label: "Presentation Open — Indian Male (pres_1_male.mp3)" },
+      "mp3:pres-1:female":  { clipId: "pres-1",  gender: "female", path: "./pres_1_female.mp3",  label: "Presentation Open — Indian Female (pres_1_female.mp3)" },
+      "mp3:pres-2:male":    { clipId: "pres-2",  gender: "male",   path: "./pres_2_male.mp3",    label: "Presentation Close — Indian Male (pres_2_male.mp3)" },
+      "mp3:pres-2:female":  { clipId: "pres-2",  gender: "female", path: "./pres_2_female.mp3",  label: "Presentation Close — Indian Female (pres_2_female.mp3)" },
       "mp3:narr-1:male":    { clipId: "narr-1",  gender: "male",   path: "./narr_1_male.mp3",    label: "Narrator 1 — Indian Male (narr_1_male.mp3)" },
       "mp3:narr-1:female":  { clipId: "narr-1",  gender: "female", path: "./narr_1_female.mp3",  label: "Narrator 1 — Indian Female (narr_1_female.mp3)" },
       "mp3:narr-2:male":    { clipId: "narr-2",  gender: "male",   path: "./narr_2_male.mp3",    label: "Narrator 2 — Indian Male (narr_2_male.mp3)" },
@@ -1388,7 +1398,7 @@
       sel.innerHTML = "";
 
       const grpStudioMp3 = document.createElement("optgroup");
-      grpStudioMp3.label = "Studio Indian English Voices (10 MP3 Tracks)";
+      grpStudioMp3.label = "Studio Indian English Voices (20 MP3 Tracks)";
       Object.entries(STUDIO_MP3_TRACKS).forEach(([key, track]) => {
         const opt = document.createElement("option");
         opt.value = key;
@@ -1640,6 +1650,16 @@
       "daily-2:female": "./daily_2_female.mp3",
       "job-1:male":     "./job_1_male.mp3",
       "job-1:female":   "./job_1_female.mp3",
+      "job-2:male":     "./job_2_male.mp3",
+      "job-2:female":   "./job_2_female.mp3",
+      "ielts-1:male":   "./ielts_1_male.mp3",
+      "ielts-1:female": "./ielts_1_female.mp3",
+      "ielts-2:male":   "./ielts_2_male.mp3",
+      "ielts-2:female": "./ielts_2_female.mp3",
+      "pres-1:male":    "./pres_1_male.mp3",
+      "pres-1:female":  "./pres_1_female.mp3",
+      "pres-2:male":    "./pres_2_male.mp3",
+      "pres-2:female":  "./pres_2_female.mp3",
       "narr-1:male":    "./narr_1_male.mp3",
       "narr-1:female":  "./narr_1_female.mp3",
       "narr-2:male":    "./narr_2_male.mp3",
@@ -1852,7 +1872,7 @@
 
       const chosenVoiceVal = $("libVoiceSelect") ? $("libVoiceSelect").value : "";
       const mp3Cfg = STUDIO_MP3_TRACKS[chosenVoiceVal] || null;
-      const studioSrc = state.customAudioUrl || (mp3Cfg ? mp3Cfg.path : getStudioAudioPath());
+      const studioSrc = state.customAudioUrl || getStudioAudioPath() || (mp3Cfg ? mp3Cfg.path : null);
       const audioEl = $("studioAudioEl");
 
       if (!studioSrc || !audioEl) {
